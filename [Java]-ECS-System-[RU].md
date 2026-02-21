@@ -51,3 +51,40 @@ fromNetwork(...) | FriendlyByteBuf | T | Читает данные из сете
 // ShopComponentRegistry.register(IComponentType<?> type)
 ShopComponentRegistry.register(MoneyCostComponent.TYPE);
 ```
+
+## Пример
+
+```java
+ShopEntry entry = ...
+
+MoneyCostComponent moneyComponent = entry.addComponent(new MoneyCostComponent(
+        ResourceLocation.tryBuild("sdm", "money_1"), 10
+));
+
+MoneyCostComponent moneyComponent2 = entry.addComponent(new MoneyCostComponent(
+        ResourceLocation.tryBuild("sdm", "money_2"), 0.5d
+));
+
+/*
+    Для инициализации компонентов нужно вызвать данный метод.
+    Вы обязательно должны вызывать данны метод на сервере !
+
+    Без него базовые помпоненты не будет добавлены !
+    Без него метод init у компонентов не будет вызван !
+ */
+entry.initializeServerOnlyComponents();
+
+if(moneyComponent.canPay(player) && moneyComponent2.canPay(player)) {
+    // ...
+}
+
+/*
+    Для удобства мы оборачиваем компонент в Optional
+ */
+Optional<CategoryComponent> categoryOpt = entry.getComponent(CategoryComponent.class);
+
+/*
+    Вы так же можете проверить существует ли этот компонент.
+ */
+boolean value = entry.hasComponent(CategoryComponent.class);
+```
