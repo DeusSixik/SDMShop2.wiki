@@ -11,5 +11,3 @@
 - SDM Economy 2
 - SDM Data Lib
 - SDM Events
-
-## API JSON
